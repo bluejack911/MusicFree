@@ -15,13 +15,28 @@ import { breakpoints } from '@/design';
 export type LayoutClass = 'phone' | 'tabletPortrait' | 'tabletLandscape';
 
 /** 超宽横屏识别：宽高比不低于车机阈值，优先作为横屏大屏处理。 */
-export function isCarDisplayFor(width: number, height: number): boolean {
-    return height > 0 && width >= height && width / height >= breakpoints.carAspectRatio;
+export function isCarDisplayFor(
+    width: number,
+    height: number,
+    screenWidth = width,
+    screenHeight = height,
+): boolean {
+    if (height <= 0 || screenHeight <= 0 || width < height) {
+        return false;
+    }
+    const windowAspectRatio = width / height;
+    const screenAspectRatio = screenWidth / screenHeight;
+    return Math.max(windowAspectRatio, screenAspectRatio) >= breakpoints.carAspectRatio;
 }
 
 /** 纯计算，与 React 无关——手机各宽度 / 朝向保持 phone，超宽车机单独走横屏大屏布局。 */
-export function layoutClassFor(width: number, height: number): LayoutClass {
-    if (isCarDisplayFor(width, height)) {
+export function layoutClassFor(
+    width: number,
+    height: number,
+    screenWidth = width,
+    screenHeight = height,
+): LayoutClass {
+    if (isCarDisplayFor(width, height, screenWidth, screenHeight)) {
         return 'tabletLandscape';
     }
     if (Math.min(width, height) < breakpoints.tabletMinEdge) {
@@ -37,7 +52,8 @@ function subscribe(onChange: () => void) {
 
 function getSnapshot(): LayoutClass {
     const { width, height } = Dimensions.get('window');
-    return layoutClassFor(width, height);
+    const screen = Dimensions.get('screen');
+    return layoutClassFor(width, height, screen.width, screen.height);
 }
 
 /**

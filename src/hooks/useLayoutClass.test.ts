@@ -66,15 +66,17 @@ describe('平板按宽高比分竖横', () => {
 describe('超宽车机窗口', () => {
     it.each([
         [1920, 720],
-        [1800, 720],
-        [960, 360],
-    ])('%d × %d 按横屏大屏处理', (width, height) => {
-        expect(isCarDisplayFor(width, height)).toBe(true);
-        expect(layoutClassFor(width, height)).toBe('tabletLandscape');
+        [1800, 720, 1920, 720],
+        [960, 360, 960, 360],
+    ])('%d × %d 按横屏大屏处理', (width, height, screenWidth, screenHeight) => {
+        expect(isCarDisplayFor(width, height, screenWidth, screenHeight)).toBe(true);
+        expect(layoutClassFor(width, height, screenWidth, screenHeight)).toBe('tabletLandscape');
     });
 
-    it('21:9 手机横屏仍保持 phone', () => {
+    it('21:9 与 844×320 超宽手机横屏仍保持 phone', () => {
         expect(isCarDisplayFor(915, 412)).toBe(false);
         expect(layoutClassFor(915, 412)).toBe('phone');
+        expect(isCarDisplayFor(844, 320)).toBe(false);
+        expect(layoutClassFor(844, 320)).toBe('phone');
     });
 });

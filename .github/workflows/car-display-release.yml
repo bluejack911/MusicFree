@@ -52,8 +52,8 @@ jobs:
       - name: Publish GitHub prerelease
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.3-car.1-debug
-          name: MusicFree 1.0.3-car.1 车机界面适配测试版（DEBUG 签名）
+          tag_name: v1.0.3-car.2-debug
+          name: MusicFree 1.0.3-car.2 车机界面适配测试版（DEBUG 签名）
           prerelease: true
           body: |
             ## 车机横屏适配测试版

@@ -6,15 +6,15 @@
  *   用最小边而不用宽度，是为了让手机横屏（如 915 × 412）仍落在手机分支——
  *   「手机体验与今天一致」是本 App 平板适配的不变量。
  *   由 hooks/useLayoutClass 消费；平板再按宽高比分竖 / 横。
- * - carAspectRatio：宽高比达到此值时识别为超宽车机窗口，优先进入横屏双栏布局。
+ * - carAspectRatio：设备屏幕宽高比达到此值时识别为超宽车机窗口，优先进入横屏双栏布局。
  * - compactHeight：窗口高 < 它即矮窗，chrome 换矮档、内容列不再限宽。
  *   由 hooks/useCompactHeight 消费。
  */
 export const breakpoints = {
     /** 窗口最小边 ≥ 此进平板（折叠屏展开 / 平板 / 平板分屏一半） */
     tabletMinEdge: 600,
-    /** 超宽车机窗口宽高比阈值；覆盖车机常见的 1920×720 与 1800×720 应用窗口 */
-    carAspectRatio: 2.45,
+    /** 超宽车机窗口宽高比阈值；对应 1920×720 物理屏幕（即使 App window 已扣除 Dock） */
+    carAspectRatio: 2.65,
     /**
      * 窗口高 < 此进「矮窗」档（等价于 Android window size class 的 height COMPACT）
      *
