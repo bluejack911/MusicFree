@@ -119,38 +119,38 @@ export function Providers({ children }: { children: ReactNode }) {
                 {/* 键盘避让基座：edge-to-edge 开着时库会自动置 status/navigationBar translucent + preserveEdgeToEdge
                     （react-native-is-edge-to-edge 检测），无需显式传——显式传 __DEV__ 反而告警；preload 仅 iOS */}
                 <KeyboardProvider preload={false}>
-                {/* 跟随系统「减弱动态效果」无障碍开关 */}
-                <ReducedMotionConfig mode={ReduceMotion.System} />
-                <SafeAreaProvider>
-                    <QueryClientProvider client={queryClient}>
-                        <BlurTargetView ref={blurTarget} style={styles.root}>
-                            <ThemedBackground>
-                                <ScreenReaderShield>
-                                    <NavigationContainer
-                                        ref={navigationRef}
-                                        theme={navTheme}
-                                        onReady={() =>
-                                            navigationFocus.sync(
-                                                navigationRef.getRootState(),
-                                            )
-                                        }
-                                        onStateChange={
-                                            navigationFocus.onStateChange
-                                        }
-                                    >
-                                        {children}
-                                    </NavigationContainer>
-                                </ScreenReaderShield>
-                            </ThemedBackground>
-                        </BlurTargetView>
-                        <DeferredInit />
-                        {/* overlay 渲染根宿主：在 Query/SafeArea/Gesture 内、绝对定位盖住导航 */}
-                        <OverlayHost
-                            blurTarget={blurTarget}
-                            onRenderError={onOverlayRenderError}
-                        />
-                    </QueryClientProvider>
-                </SafeAreaProvider>
+                    {/* 跟随系统「减弱动态效果」无障碍开关 */}
+                    <ReducedMotionConfig mode={ReduceMotion.System} />
+                    <SafeAreaProvider>
+                        <QueryClientProvider client={queryClient}>
+                            <BlurTargetView ref={blurTarget} style={styles.root}>
+                                <ThemedBackground>
+                                    <ScreenReaderShield>
+                                        <NavigationContainer
+                                            ref={navigationRef}
+                                            theme={navTheme}
+                                            onReady={() =>
+                                                navigationFocus.sync(
+                                                    navigationRef.getRootState(),
+                                                )
+                                            }
+                                            onStateChange={
+                                                navigationFocus.onStateChange
+                                            }
+                                        >
+                                            {children}
+                                        </NavigationContainer>
+                                    </ScreenReaderShield>
+                                </ThemedBackground>
+                            </BlurTargetView>
+                            <DeferredInit />
+                            {/* overlay 渲染根宿主：在 Query/SafeArea/Gesture 内、绝对定位盖住导航 */}
+                            <OverlayHost
+                                blurTarget={blurTarget}
+                                onRenderError={onOverlayRenderError}
+                            />
+                        </QueryClientProvider>
+                    </SafeAreaProvider>
                 </KeyboardProvider>
             </CarDisplayProvider>
         </GestureHandlerRootView>

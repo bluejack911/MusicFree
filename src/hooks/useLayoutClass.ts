@@ -24,9 +24,9 @@ export function isCarDisplayFor(
     if (height <= 0 || screenHeight <= 0 || width < height) {
         return false;
     }
-    const windowAspectRatio = width / height;
+    const screenIsLandscape = screenWidth >= screenHeight;
     const screenAspectRatio = screenWidth / screenHeight;
-    return Math.max(windowAspectRatio, screenAspectRatio) >= breakpoints.carAspectRatio;
+    return screenIsLandscape && screenAspectRatio >= breakpoints.carAspectRatio;
 }
 
 /** 纯计算，与 React 无关——手机各宽度 / 朝向保持 phone，超宽车机单独走横屏大屏布局。 */
