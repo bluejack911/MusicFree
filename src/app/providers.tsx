@@ -13,6 +13,7 @@ import { KeyboardProvider } from 'react-native-keyboard-controller';
 import { ReduceMotion, ReducedMotionConfig } from 'react-native-reanimated';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import { CarDisplayProvider } from '@/components/layout/CarDisplayProvider';
 import { ThemedBackground } from '@/components/layout/ThemedBackground';
 import {
     OverlayHost,
@@ -114,9 +115,10 @@ export function Providers({ children }: { children: ReactNode }) {
     const blurTarget = useRef<ViewInstance | null>(null);
     return (
         <GestureHandlerRootView style={styles.root}>
-            {/* 键盘避让基座：edge-to-edge 开着时库会自动置 status/navigationBar translucent + preserveEdgeToEdge
-                （react-native-is-edge-to-edge 检测），无需显式传——显式传 __DEV__ 反而告警；preload 仅 iOS */}
-            <KeyboardProvider preload={false}>
+            <CarDisplayProvider>
+                {/* 键盘避让基座：edge-to-edge 开着时库会自动置 status/navigationBar translucent + preserveEdgeToEdge
+                    （react-native-is-edge-to-edge 检测），无需显式传——显式传 __DEV__ 反而告警；preload 仅 iOS */}
+                <KeyboardProvider preload={false}>
                 {/* 跟随系统「减弱动态效果」无障碍开关 */}
                 <ReducedMotionConfig mode={ReduceMotion.System} />
                 <SafeAreaProvider>
@@ -149,7 +151,8 @@ export function Providers({ children }: { children: ReactNode }) {
                         />
                     </QueryClientProvider>
                 </SafeAreaProvider>
-            </KeyboardProvider>
+                </KeyboardProvider>
+            </CarDisplayProvider>
         </GestureHandlerRootView>
     );
 }

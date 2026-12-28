@@ -8,14 +8,22 @@ import { breakpoints } from '@/design';
  *
  * - phone：最小边 < 600dp——手机任何朝向、手机分屏、折叠屏外屏、翻盖机；渲染与适配前完全一致
  * - tabletPortrait：平板竖屏 / 折叠屏展开竖持——单列、限宽、顶栏对齐
- * - tabletLandscape：平板横屏——有第二栏内容的页分栏，单栏页坐在 surface 纸上
+ * - tabletLandscape：平板 / 超宽车机横屏——有第二栏内容的页分栏，单栏页坐在 surface 纸上
  *
  * 连续量（列数、限宽数值）不走这里，仍按 useWindowDimensions 连续算
  */
 export type LayoutClass = 'phone' | 'tabletPortrait' | 'tabletLandscape';
 
-/** 纯计算，与 React 无关——抽出来是为了直接测「手机各宽度 / 朝向恒为 phone」 */
+/** 超宽横屏识别：宽高比不低于车机阈值，优先作为横屏大屏处理。 */
+export function isCarDisplayFor(width: number, height: number): boolean {
+    return height > 0 && width >= height && width / height >= breakpoints.carAspectRatio;
+}
+
+/** 纯计算，与 React 无关——手机各宽度 / 朝向保持 phone，超宽车机单独走横屏大屏布局。 */
 export function layoutClassFor(width: number, height: number): LayoutClass {
+    if (isCarDisplayFor(width, height)) {
+        return 'tabletLandscape';
+    }
     if (Math.min(width, height) < breakpoints.tabletMinEdge) {
         return 'phone';
     }

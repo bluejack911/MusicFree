@@ -1,7 +1,11 @@
 import { useAtomValue } from 'jotai';
 import { type ReactNode } from 'react';
 import { StatusBar, StyleSheet, View } from 'react-native';
-import { SafeAreaView, type Edge } from 'react-native-safe-area-context';
+import {
+    SafeAreaView,
+    useSafeAreaInsets,
+    type Edge,
+} from 'react-native-safe-area-context';
 
 import {
     chromeIsDarkAtom,
@@ -11,6 +15,7 @@ import {
 } from '@/design';
 import { colord } from '@/utils/color';
 
+import { useCarLeftDockInset } from './CarDisplayProvider';
 import { SubstrateLayer } from './SubstrateLayer';
 import { SubstrateScope } from './SubstrateScope';
 
@@ -55,6 +60,8 @@ export function Screen({
     children,
 }: ScreenProps) {
     const colors = useColors();
+    const insets = useSafeAreaInsets();
+    const leftDockInset = useCarLeftDockInset();
     const hasThemedBackground = useHasBackgroundLayer();
     // 状态栏后方铺的是顶栏的 surface（必要时再压在壁纸上），既不是裸壁纸也不是底色 token。
     // 用默认底色的页面全都带 AppBar——唯一没有 AppBar 的沉浸播放页用的是 coverVeil，走下面那支
@@ -81,9 +88,18 @@ export function Screen({
             <SubstrateScope onSubstrate={onSubstrate}>
                 <SafeAreaView
                     edges={[...edges, ...HORIZONTAL_EDGES]}
-                    style={styles.content}
+                    style={styles.safeArea}
                 >
-                    {children}
+                    <View
+                        style={[
+                            styles.content,
+                            leftDockInset > 0
+                                ? { paddingLeft: Math.max(0, leftDockInset - insets.left) }
+                                : null,
+                        ]}
+                    >
+                        {children}
+                    </View>
                 </SafeAreaView>
             </SubstrateScope>
         </View>
@@ -92,5 +108,6 @@ export function Screen({
 
 const styles = StyleSheet.create({
     root: { flex: 1 },
+    safeArea: { flex: 1 },
     content: { flex: 1 },
 });

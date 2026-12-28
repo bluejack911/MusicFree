@@ -16,6 +16,7 @@
 
 ### 变更
 
+- 优化了超宽屏车机界面的文字大小和内容布局，并为左侧 Dock 预留空间
 - 优化了关闭移动网络播放后的提示，可以直接跳到设置开启（#784）
 - 插件做大量计算时，界面也不会卡住了
 - 插件不可用时，插件列表里会显示原因
@@ -59,6 +60,7 @@
 
 ### Changed
 
+- Improved text sizing and content layout for ultra-wide car displays, with space reserved for the left-side dock.
 - Clearer message when mobile data playback is off, with a button to open Settings (#784)
 - The app stays responsive even when a plugin is doing a lot of calculations
 - The plugin list now shows why a plugin is unavailable

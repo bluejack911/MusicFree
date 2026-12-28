@@ -1,4 +1,4 @@
-import { layoutClassFor } from './useLayoutClass';
+import { isCarDisplayFor, layoutClassFor } from './useLayoutClass';
 
 jest.mock('react-native', () => ({
     Dimensions: { get: jest.fn(), addEventListener: jest.fn() },
@@ -59,5 +59,22 @@ describe('平板按宽高比分竖横', () => {
     it('阈值边界：599 是手机、600 是平板', () => {
         expect(layoutClassFor(599, 1000)).toBe('phone');
         expect(layoutClassFor(600, 1000)).toBe('tabletPortrait');
+    });
+});
+
+
+describe('超宽车机窗口', () => {
+    it.each([
+        [1920, 720],
+        [1800, 720],
+        [960, 360],
+    ])('%d × %d 按横屏大屏处理', (width, height) => {
+        expect(isCarDisplayFor(width, height)).toBe(true);
+        expect(layoutClassFor(width, height)).toBe('tabletLandscape');
+    });
+
+    it('21:9 手机横屏仍保持 phone', () => {
+        expect(isCarDisplayFor(915, 412)).toBe(false);
+        expect(layoutClassFor(915, 412)).toBe('phone');
     });
 });

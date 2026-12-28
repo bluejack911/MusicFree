@@ -1,0 +1,33 @@
+name: Car Display Release
+run-name: MusicFree car display ${{ github.sha }}
+
+# 车机横屏适配专用构建入口：只在本工作流文件变更时触发一次，避免每次普通提交重复发布。
+on:
+  push:
+    branches: [master]
+    paths:
+      - '.github/workflows/car-display-release.yml'
+
+permissions:
+  contents: write
+  actions: read
+  pull-requests: write
+
+jobs:
+  build:
+    name: Build signed Android APKs
+    uses: ./.github/workflows/build-android.yml
+    with:
+      ref: ${{ github.sha }}
+      build_type: release
+      abi: all
+    secrets: inherit
+
+  publish:
+    name: Publish car display prerelease
+    needs: build
+    uses: ./.github/workflows/publish-release.yml
+    with:
+      tag: v1.0.3-car.1
+      build_sha: ${{ github.sha }}
+    secrets: inherit
